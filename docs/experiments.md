@@ -4,14 +4,14 @@
 
 The control keeps its GNU Linux-libre version. K0 keeps its Trisquel package version. Rebuilding
 the same source, recording measurements or changing this tool does not
-consume a King version. A different timestamp or binary hash alone cannot
+consume a project version. A different timestamp or binary hash alone cannot
 identify a kernel change.
 
-**King v0.1** begins with the first deliberate divergence in source or
+**system-kernel v0.1** begins with the first deliberate divergence in source or
 effective kernel configuration. Keep both control records reproducible. Record the
-candidate's King version, parent Linux-libre release and digest, ordered patches,
+candidate's local version, parent Linux-libre release and digest, ordered patches,
 resolved configuration, build environment and package identifiers separately.
-Retain the exact base even when the King version moves forward. A new upstream
+Retain the exact base even when the project version moves forward. A new upstream
 reference advances the control independently.
 
 ## Branches and trials
@@ -76,6 +76,6 @@ of Git. Record failed boots, degraded devices and missing tests separately.
 A candidate must coexist with the working Trisquel kernel, headers and
 modules. Test a normal firmware and GRUB boot of both entries in an isolated
 guest. Verify recovery, encrypted root, networking, graphics, input, sound,
-suspend and Noqed. A good timing result cannot compensate for lost protection
+suspend and `security-guardian`. A good timing result cannot compensate for lost protection
 or an unbootable fallback. Distribution integration and any hardware trial
 belong to Trinity. The first version number grants no installation authority.

@@ -1,4 +1,4 @@
-# Ecne K0 and bootstrap. Imported from Trinity scribe/ecne.lock.
+# Ecne K0 and bootstrap. Imported from the Trinity Ecne package lock.
 # group package version arch bytes sha256 source source-version
 K autoconf 2.71-3 all 338946 cc3f9f7a1e576173fb59c36652c0a67c6426feae752b352404ba92dfcb1b26c9 autoconf 2.71-3
 K automake 1:1.16.5-1.3ubuntu1 all 558172 5ae9a98e73545002cd891f028859941af2a3c760cb6190e635c7ef36953912de automake-1.16 1:1.16.5-1.3ubuntu1

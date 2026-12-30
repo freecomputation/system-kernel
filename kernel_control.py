@@ -19,7 +19,7 @@ CONTROL = ROOT / 'control'
 
 def check_upstream(upstream):
     if (upstream['format'] != 1 or upstream['source_control'] != 'GNU Linux-libre'
-            or upstream['king_version'] is not None or upstream['first_king_version'] != '0.1'):
+            or upstream['local_version'] is not None or upstream['first_version'] != '0.1'):
         raise ValueError('upstream must retain its GNU Linux-libre version')
     pin = upstream['verified_archive']
     if pin is not None and (not re.fullmatch('[0-9a-f]{64}', pin['sha256'])
@@ -141,7 +141,7 @@ def execute(args):
         print('Study target     ' + upstream['study_target'])
         print('Source pin       ' + ('pending' if upstream['verified_archive'] is None
                                      else upstream['verified_archive']['sha256']))
-        print('First change     King v' + upstream['first_king_version'])
+        print('First change     system-kernel v' + upstream['first_version'])
         print()
         print('K0   %s   %s' % (record['system'], record['architecture']))
         print('Source    ' + record['version'])

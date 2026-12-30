@@ -35,7 +35,7 @@ deployment.
 [ecne.json](../control/ecne.json) names the Debian source descriptor and
 source archive. [build.lock](../control/build.lock) contains every K or KL
 row plus the image and squashfs bootstrap packages from the
-[original lock](https://github.com/freecomputation/trinity/blob/1bc53d56aaa81bec1260df332c3e01c1712899570234b3b6110b9139f2c6bcbc/scribe/ecne.lock).
+[Trinity package lock](https://github.com/freecomputation/trinity/blob/main/image_builder/ecne.lock).
 The signed ISO supplies the initial installed set. The source descriptor,
 source archive and binary packages have distinct roles.
 

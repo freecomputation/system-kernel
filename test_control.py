@@ -8,7 +8,7 @@ import tarfile
 import tempfile
 import unittest
 
-from king import CONTROL, archive_index, check_upstream, checked, read_lines, read_lock, source_inputs
+from kernel_control import CONTROL, archive_index, check_upstream, checked, read_lines, read_lock, source_inputs
 from study import inventory
 
 
@@ -33,12 +33,12 @@ class PinTests(unittest.TestCase):
         self.assertEqual(len(pins), 191)
         self.assertTrue(any('%3a' in pin['name'] for pin in pins))
 
-    def test_king_version_begins_only_at_divergence(self):
+    def test_local_version_begins_only_at_divergence(self):
         base = upstream()
         check_upstream(base)
-        self.assertEqual(base['first_king_version'], '0.1')
-        self.assertTrue(base['king_version'] is None)
-        base['king_version'] = '0.1'
+        self.assertEqual(base['first_version'], '0.1')
+        self.assertTrue(base['local_version'] is None)
+        base['local_version'] = '0.1'
         self.assertRaises(ValueError, check_upstream, base)
 
     def test_descriptor_and_archive_are_a_pair(self):
