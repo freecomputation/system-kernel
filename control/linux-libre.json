@@ -1,0 +1,10 @@
+{
+  "format": 1,
+  "source_control": "GNU Linux-libre",
+  "project": "https://www.fsfla.org/ikiwiki/selibre/linux-libre/",
+  "study_target": "7.4-gnu",
+  "announced": "2026-12-20",
+  "verified_archive": null,
+  "king_version": null,
+  "first_king_version": "0.1"
+}

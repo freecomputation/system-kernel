@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "control": "K0",
+  "system": "Trisquel 12 Ecne",
+  "architecture": "amd64",
+  "family": "GNU Linux-libre",
+  "source": "linux",
+  "version": "6.8.0-155.155trisquel39",
+  "release": "6.8.0-155-generic",
+  "origin": "https://github.com/freecomputation/trinity/tree/1bc53d56aaa81bec1260df332c3e01c1712899570234b3b6110b9139f2c6bcbc",
+  "inputs": [
+    {
+      "name": "linux_6.8.0-155.155trisquel39.dsc",
+      "bytes": 8334,
+      "sha256": "ccb5dbbc33e4f67d871351eeba87c35418c865dbb0b905fd310385794913ff5a"
+    },
+    {
+      "name": "linux_6.8.0-155.155trisquel39.tar.xz",
+      "bytes": 147267864,
+      "sha256": "40c57170ef9d2bbe500da2e02c002292560f6ad24be68d600d5a66d15a333186"
+    }
+  ]
+}
