@@ -11,7 +11,7 @@ For two locally reviewed source archives with a single enclosing directory
 each, compare the source independently of packaging timestamps.
 
 ```sh
-python3 -B king.py sources build/upstream.tar.xz build/candidate.tar.xz
+./system-kernel sources build/upstream.tar.xz build/candidate.tar.xz
 ```
 
 The tool reports both observed archive SHA-256 values. It compares relative
@@ -39,8 +39,8 @@ row plus the image and squashfs bootstrap packages from the
 The signed ISO supplies the initial installed set. The source descriptor,
 source archive and binary packages have distinct roles.
 
-Use a private, disposable Ecne build environment. Keep the Trinity and
-King checkouts side by side. In Trinity, follow the
+Use a private, disposable Ecne build environment. Keep the `trinity` and
+`system-kernel` checkouts side by side. In Trinity, follow the
 [preparation guide](https://github.com/freecomputation/trinity/blob/1bc53d56aaa81bec1260df332c3e01c1712899570234b3b6110b9139f2c6bcbc/docs/forge.md)
 and run the following as a regular user. Only the first command downloads
 anything. Omit it if the depot is complete.
@@ -52,7 +52,7 @@ anything. Omit it if the depot is complete.
 
 Stop if an input is unavailable or fails verification. Review the archive
 records before changing a pin. Do not substitute a similarly named file.
-Return to King to inspect the local bytes.
+Return to `system-kernel` to inspect the local bytes.
 
 ```sh
 make verify
@@ -74,7 +74,7 @@ The following creates a new directory and stops if it exists.
 set -eu
 umask 077
 depot=../trinity/build/depot
-python3 -B king.py verify "$depot"
+./system-kernel verify "$depot"
 mkdir -p build
 mkdir build/k0
 tar -xJf "$depot/linux_6.8.0-155.155trisquel39.tar.xz" -C build/k0 --strip-components=1

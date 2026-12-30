@@ -1,8 +1,8 @@
 <div align="center">
 
-# King
+# system-kernel
 
-**Kernel research for [Trinity GNU/Linux](https://github.com/freecomputation/trinity)**
+**King · Kernel research for [Trinity GNU/Linux](https://github.com/freecomputation/trinity)**
 
 [Linux-libre](control/linux-libre.json) · [Ecne](control/ecne.json) · [Source study](docs/study.md) · [Experiments](docs/experiments.md) · [Build inputs](control/build.lock)
 
@@ -31,7 +31,7 @@ No kernel checkout, network access or administrator privileges are needed.
 
 ```sh
 make check
-python3 -B king.py show
+./system-kernel show
 ```
 
 If you already have Trinity's verified Ecne depot next to this checkout,
@@ -43,12 +43,12 @@ for the signed archive checks.
 
 ## Run an experiment
 
-- Compare two source archives with `king.py sources`. See added, removed
+- Compare two source archives with `system-kernel sources`. See added, removed
   and changed files by subsystem without unpacking either tree to disk.
-- Compare two resolved kernel configurations with `king.py config`. A
+- Compare two resolved kernel configurations with `system-kernel config`. A
   module, a disabled option and an absent symbol are distinct. Private
   values stay out of the report.
-- Compare repeated trials with `king.py measure`. The report gives the
+- Compare repeated trials with `system-kernel measure`. The report gives the
   count, median, range and change for each metric. Keep guest and hardware
   observations in separate files.
 - Follow the [experiment guide](docs/experiments.md) for the first local
@@ -58,7 +58,7 @@ for the signed archive checks.
 
 King maintains the kernel reference, [guest recipes](builder/), patches and
 experiments. Trinity selects an exact King revision and owns guest orchestration,
-distribution integration, boot and recovery. [Pilgrim](https://github.com/freecomputation/pilgrim)
+distribution integration, boot and recovery. Trinity's workstation installer
 handles the desktop transition. No command in this study tool installs a
 kernel, changes the boot menu or selects a default.
 

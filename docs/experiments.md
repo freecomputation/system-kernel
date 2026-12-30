@@ -28,7 +28,7 @@ before changing internals or boot behavior.
 Compare two complete generated configurations from equivalent builds.
 
 ```sh
-python3 -B king.py config build/k0-output/.config build/study-output/.config
+./system-kernel config build/k0-output/.config build/study-output/.config
 ```
 
 The report is ordered by symbol. Values other than y, m and n appear as
@@ -64,7 +64,7 @@ in the study. Do not fill missing observations with zero.
 | `power_mw` | Average power over the same interval, in milliwatts |
 
 ```sh
-python3 -B king.py measure results/control.txt results/candidate.txt
+./system-kernel measure results/control.txt results/candidate.txt
 ```
 
 The last column is candidate median minus control median in the original

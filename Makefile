@@ -5,13 +5,13 @@ DEPOT ?= ../trinity/build/depot
 
 check:
 	$(PYTHON) -B -m unittest discover -v
-	$(PYTHON) -B king.py show
+	$(PYTHON) -B system-kernel show
 
 show:
-	$(PYTHON) -B king.py show
+	$(PYTHON) -B system-kernel show
 
 verify:
-	$(PYTHON) -B king.py verify "$(DEPOT)" --packages
+	$(PYTHON) -B system-kernel verify "$(DEPOT)" --packages
 
 map:
-	$(PYTHON) -B king.py map "$(DEPOT)"
+	$(PYTHON) -B system-kernel map "$(DEPOT)"
