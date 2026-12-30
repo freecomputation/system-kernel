@@ -46,8 +46,8 @@ and run the following as a regular user. Only the first command downloads
 anything. Omit it if the depot is complete.
 
 ```sh
-./trinity-build fetch kernel
-./trinity-build verify kernel
+./image-builder fetch kernel
+./image-builder verify kernel
 ```
 
 Stop if an input is unavailable or fails verification. Review the archive
@@ -94,7 +94,7 @@ The [two recipes](../builder/) were imported byte for byte from
 Only the dedicated disposable guest may invoke them. They depend on its
 specific drives, read-only inputs, build user and private checkpoints.
 Never run either script on the host. For the unchanged build, use
-`./trinity-build status` and then `./trinity-build run kernel` in Trinity.
+`./image-builder status` and then `./image-builder run kernel` in Trinity.
 Retain the prior job directory if a build was interrupted.
 
 The tool reports 0 for success, 1 for source or configuration differences and 2
