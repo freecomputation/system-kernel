@@ -9,6 +9,7 @@ import tempfile
 import unittest
 
 from kernel_control import CONTROL, archive_index, check_upstream, checked, read_lines, read_lock, source_inputs
+from kernel_control import comparison, control_report, inventory_report
 from study import inventory
 
 
@@ -62,6 +63,35 @@ class PinTests(unittest.TestCase):
         base = record()
         base['version'] = '6.8.0-0'
         self.assertRaises(ValueError, read_lock, build_lock(), base)
+
+
+class ReportTests(unittest.TestCase):
+    def test_all_inputs_counted_even_after_a_mismatch(self):
+        def check(item):
+            errors = {'gone': FileNotFoundError, 'different': ValueError, 'denied': OSError}
+            if item in errors:
+                raise errors[item]('private path')
+
+        result = inventory_report(['gone', 'ok', 'different', 'denied', 'ok'], check)
+        self.assertEqual(result, {'matched': 2, 'missing': 1, 'mismatch': 1, 'unreadable': 1})
+
+    def test_comparison_preserves_private_settings(self):
+        before = comparison([], [])
+        self.assertFalse(before['different'])
+        changed = comparison([('private', 1, 2, 3)], [('private', 'm', 'n')])
+        self.assertEqual(changed, {'source_added': 1, 'source_removed': 2,
+                                   'source_modified': 3, 'config_changes': 1, 'different': True})
+        self.assertTrue(comparison([], [('CONFIG_TEST', 'y', 'n')])['different'])
+        self.assertTrue(comparison([('kernel', 0, 0, 1)], [])['different'])
+
+    def test_pending_upstream_stays_pending(self):
+        pin = {'source_control': 'GNU Linux-libre', 'study_target': 'fixture',
+               'first_version': '0.1', 'verified_archive': None, 'local_version': None}
+        base = {'version': 'example', 'release': 'example', 'architecture': 'amd64'}
+        view = control_report(base, pin, [{'bytes': 17}], [{'bytes': 23}])
+        self.assertEqual(view['input_bytes'], 40)
+        self.assertIsNone(view['candidate'])
+        self.assertIsNone(view['archive_sha256'])
 
 
 class InputTests(unittest.TestCase):

@@ -2,7 +2,7 @@
 
 # system-kernel
 
-**Kernel research for [Trinity GNU/Linux](https://github.com/freecomputation/trinity)**
+**Independent kernel research for [Trinity](https://github.com/freecomputation/trinity)**
 
 [Linux-libre](control/linux-libre.json) · [Ecne](control/ecne.json) · [Source study](docs/study.md) · [Experiments](docs/experiments.md) · [Build inputs](control/build.lock)
 
@@ -41,7 +41,22 @@ Both commands read the depot in place. A matching hash establishes that
 the inputs agree with this record. See [provenance and setup](docs/study.md)
 for the signed archive checks.
 
+Use `./system-kernel show --json` for a machine-readable control record.
+`./system-kernel audit ../trinity/build/depot --json` checks all 193 K0
+inputs and groups missing, mismatched and unreadable files. It prints no
+local paths. A complete match covers input bytes only.
+
 ## Run an experiment
+
+To compare both sources and effective configurations together, run
+
+```sh
+./system-kernel compare control.tar.xz control.config candidate.tar.xz candidate.config --json
+```
+
+A comparison exits 0 for equal inputs after normalization, 1 for observed
+differences and 2 for an input error. It leaves the parent version and the
+reserved first local version untouched.
 
 - Compare two source archives with `system-kernel sources`. See added, removed
   and changed files by subsystem without unpacking either tree to disk.

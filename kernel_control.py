@@ -130,12 +130,83 @@ def read_lines(path):
         return rows.splitlines()
 
 
+def control_report(record, upstream, sources, packages):
+    """Public reference data only. An input inventory is never a boot result."""
+    pin = upstream['verified_archive']
+    return {'control': upstream['source_control'], 'study_target': upstream['study_target'],
+            'archive_sha256': pin['sha256'] if pin else None,
+            'first_version': upstream['first_version'], 'candidate': upstream['local_version'],
+            'reference': record['version'], 'release': record['release'],
+            'architecture': record['architecture'], 'source_files': len(sources),
+            'package_files': len(packages),
+            'input_bytes': sum(item['bytes'] for item in sources + packages)}
+
+
+def inventory_report(items, check):
+    report = {'matched': 0, 'missing': 0, 'mismatch': 0, 'unreadable': 0}
+    for item in items:
+        try:
+            check(item)
+        except FileNotFoundError:
+            report['missing'] += 1
+        except ValueError:
+            report['mismatch'] += 1
+        except OSError:
+            report['unreadable'] += 1
+        else:
+            report['matched'] += 1
+    return report
+
+
+def comparison(source_changes, config_changes):
+    """Count semantic differences without disclosing paths or private settings."""
+    added = sum(row[1] for row in source_changes)
+    removed = sum(row[2] for row in source_changes)
+    modified = sum(row[3] for row in source_changes)
+    return {'source_added': added, 'source_removed': removed, 'source_modified': modified,
+            'config_changes': len(config_changes),
+            'different': bool(added or removed or modified or config_changes)}
+
+
 def execute(args):
     record = json.loads((CONTROL / 'ecne.json').read_text('ascii'))
     upstream = json.loads((CONTROL / 'linux-libre.json').read_text('ascii'))
     check_upstream(upstream)
     sources = source_inputs(record)
     packages = read_lock(read_lines(CONTROL / 'build.lock'), record)
+    if args.command == 'show' and args.json:
+        print(json.dumps(control_report(record, upstream, sources, packages), sort_keys=True))
+        return 0
+    if args.command == 'audit':
+        def verify(item):
+            with checked(args.depot, item):
+                pass
+
+        report = {'source': inventory_report(sources, verify),
+                  'packages': inventory_report(packages, verify)}
+        if args.json:
+            print(json.dumps(report, sort_keys=True))
+        else:
+            for label, values in report.items():
+                print(('%-10s' % label) + '  '.join('%s %d' % row for row in values.items()))
+            print('K0 input comparison only. Archive authentication and boot tests are separate.')
+        return int(report['source']['matched'] != len(sources)
+                   or report['packages']['matched'] != len(packages))
+    if args.command == 'compare':
+        first, control = archive_index(args.control_source)
+        second, candidate = archive_index(args.candidate_source)
+        configs = config_delta(parse_config(read_lines(args.control_config)),
+                               parse_config(read_lines(args.candidate_config)))
+        report = comparison(source_delta(control, candidate), configs)
+        report.update(control_sha256=first, candidate_sha256=second)
+        if args.json:
+            print(json.dumps(report, sort_keys=True))
+        else:
+            print('Source    {source_added} added    {source_removed} removed    '
+                  '{source_modified} modified'.format(**report))
+            print('Effective configuration    %d changed symbols' % len(configs))
+            print('Comparison only. Review parent provenance and intent before assigning a version.')
+        return int(report['different'])
     if args.command == 'show':
         print('Source control   ' + upstream['source_control'])
         print('Study target     ' + upstream['study_target'])
@@ -203,7 +274,14 @@ def summary(result):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest='command', required=True)
-    commands.add_parser('show', help='display the pinned control')
+    show = commands.add_parser('show', help='display the pinned control')
+    audit = commands.add_parser('audit', help='count all missing or divergent K0 inputs')
+    audit.add_argument('depot', type=Path)
+    pair = commands.add_parser('compare', help='compare two source and configuration pairs')
+    for field in ('control_source', 'control_config', 'candidate_source', 'candidate_config'):
+        pair.add_argument(field, type=Path)
+    for command in (show, audit, pair):
+        command.add_argument('--json', action='store_true')
     verify = commands.add_parser('verify', help='check the descriptor and source bytes')
     verify.add_argument('depot', type=Path)
     verify.add_argument('--packages', action='store_true', help='also check build inputs')
